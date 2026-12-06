@@ -26,29 +26,40 @@ local ICON_TEXT_GAP = 2
 local CURRENCY_GAP = 10
 local QUESTION_MARK = [[Interface\Icons\INV_Misc_QuestionMark]]
 
--- HoT currencies are items, not money. The order here is the display order.
+-- HoT currencies are items, not money. The order here is the display order,
+-- left to right; the backpack shows this list from right to left.
 local CURRENCIES = {
-	{ id = 59997, name = "Salvaged Scraps" },
-	{ id = 59991, name = "Power Gem Shards" },
-	{ id = 59992, name = "Raw Power Gem" },
-	{ id = 61002, name = "Emblem of Victory" },
-	{ id = 59995, name = "Bundle of Scrap" },
-	{ id = 59986, name = "Curious Gemstone" },
-	{ id = 59987, name = "Exceptional Gemstone" },
-	{ id = 59988, name = "Majestic Gemstone" },
 	{ id = 59996, name = "Fabled Shard" },
-	{ id = 59998, name = "Curious Shard" },
-	{ id = 59999, name = "Exceptional Shard" },
+	{ id = 59989, name = "Fabled Gemstone" },
 	{ id = 60000, name = "Majestic Shard" },
+	{ id = 59988, name = "Majestic Gemstone" },
+	{ id = 59999, name = "Exceptional Shard" },
+	{ id = 59987, name = "Exceptional Gemstone" },
+	{ id = 59998, name = "Curious Shard" },
+	{ id = 59986, name = "Curious Gemstone" },
+	{ id = 59992, name = "Raw Power Gem" },
+	{ id = 59991, name = "Power Gem Shards" },
+	{ id = 59995, name = "Bundle of Scrap" },
+	{ id = 59997, name = "Salvaged Scraps" },
+	{ id = 61002, name = "Emblem of Victory" },
 }
 
 function mod:OnInitialize()
 	self.db = addon.db:RegisterNamespace(self.moduleName, {
 		profile = {
 			shown = {
-				["59997"] = true,
-				["59991"] = true,
+				["59996"] = true,
+				["59989"] = true,
+				["60000"] = true,
+				["59988"] = true,
+				["59999"] = true,
+				["59987"] = true,
+				["59998"] = true,
+				["59986"] = true,
 				["59992"] = true,
+				["59991"] = true,
+				["59995"] = true,
+				["59997"] = true,
 				["61002"] = true,
 			},
 		},
